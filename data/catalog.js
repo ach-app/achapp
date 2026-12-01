@@ -21,7 +21,7 @@ window.ACHAPP_CATALOG = {
     domain: "achapp.it",
     url: "https://achapp.it",
     contactEmail: "giancarloachler7@gmail.com",
-    defaultPrivacyPolicyUrl: "https://sites.google.com/site/achword/privacy"
+    defaultPrivacyPolicyUrl: "https://achapp.it/privacy.html"
   },
 
   developers: [
@@ -49,7 +49,7 @@ window.ACHAPP_CATALOG = {
         // appStore: "https://apps.apple.com/developer/..." // opzionale in futuro
       },
       supportEmail: "giancarloachler7@gmail.com",
-      privacyPolicyUrl: "https://sites.google.com/site/achword/privacy"
+      privacyPolicyUrl: "https://achapp.it/privacy.html"
     }
 
     /* ------------------------------------------------------------------------
@@ -113,7 +113,7 @@ window.ACHAPP_CATALOG = {
           en: "https://play.google.com/store/apps/details?id=it.ach.iosonoqui&hl=en"
         }
       },
-      privacyPolicyUrl: "https://sites.google.com/site/achword/privacy",
+      privacyPolicyUrl: "https://achapp.it/privacy.html",
       i18n: {
         it: {
           name: "Io Sono Qui",
@@ -229,7 +229,7 @@ window.ACHAPP_CATALOG = {
           en: "https://play.google.com/store/apps/details?id=it.ach.dovesonoimiei&hl=en"
         }
       },
-      privacyPolicyUrl: "https://sites.google.com/site/achword/privacy",
+      privacyPolicyUrl: "https://achapp.it/privacy.html",
       i18n: {
         it: {
           name: "Dove Sono i Miei",
@@ -349,7 +349,7 @@ window.ACHAPP_CATALOG = {
           en: "https://play.google.com/store/apps/details?id=it.ach.dovesonoimieiplus&hl=en"
         }
       },
-      privacyPolicyUrl: "https://sites.google.com/site/achword/privacy",
+      privacyPolicyUrl: "https://achapp.it/privacy.html",
       i18n: {
         it: {
           name: "Dove Sono i Miei plus",
@@ -465,7 +465,7 @@ window.ACHAPP_CATALOG = {
           en: "https://play.google.com/store/apps/details?id=it.ach.easyread&hl=en"
         }
       },
-      privacyPolicyUrl: "https://sites.google.com/site/achword/privacy",
+      privacyPolicyUrl: "https://achapp.it/privacy.html",
       i18n: {
         it: {
           name: "EasyRead it-ing",
