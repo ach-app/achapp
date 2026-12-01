@@ -1,11 +1,489 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACHAPP</title>
+  <title>ACHAPP — Vetrina Ufficiale App Android &amp; Mobile</title>
+  <meta name="description" content="ACHAPP (achapp.it) è la vetrina ufficiale delle applicazioni mobile pubblicate su Google Play da Giancarlo Achler e dagli account partner: Io Sono Qui, Dove Sono i Miei e molto altro.">
+  <meta name="keywords" content="ACHAPP, achapp.it, Giancarlo Achler, Io Sono Qui, I Am Here, Dove Sono i Miei, Where Are My Loved Ones, app Android, Google Play, GPS, sicurezza famiglia">
+  <meta name="author" content="ACHAPP — Giancarlo Achler">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://achapp.it/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACHAPP">
+  <meta property="og:title" content="ACHAPP — Vetrina Ufficiale App Mobile">
+  <meta property="og:description" content="Scopri le app Android pubblicate su Google Play: localizzazione rapida in 1 tap, mappa familiare consensuale e strumenti pensati per semplificare la vita quotidiana.">
+  <meta property="og:url" content="https://achapp.it/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://play-lh.googleusercontent.com/9gAjjzcuKivIyI7iZ7GvpXCObK8ay4SB7qCU99N673K1BiB-jgjZuQOa_TxCxfCCtIOMpiMm-m4-Peq1sognrL8=w832-h470-rw">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ACHAPP — Vetrina Ufficiale App Mobile">
+  <meta name="twitter:description" content="Scopri Io Sono Qui, Dove Sono i Miei e tutte le applicazioni mobile del catalogo ACHAPP.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Pre-paint theme & language initialization -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("achapp_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get("lang");
+        var savedLang = localStorage.getItem("achapp_lang");
+        var lang = (urlLang === "en" || urlLang === "it") ? urlLang : (savedLang === "en" || savedLang === "it") ? savedLang : "it";
+        document.documentElement.setAttribute("lang", lang);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json" id="jsonld-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "ACHAPP — Vetrina Ufficiale Applicazioni",
+    "url": "https://achapp.it/",
+    "inLanguage": ["it", "en"],
+    "description": "Catalogo ufficiale delle applicazioni Android pubblicate su Google Play da Giancarlo Achler e dagli account sviluppatore collegati.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ACHAPP",
+      "url": "https://achapp.it/"
+    }
+  }
+  </script>
 </head>
-<body>
-  <p><b>ACHAPP !!!</b></p>
+<body id="top">
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--one"></div>
+    <div class="ambient-glow ambient-glow--two"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="58" height="58" rx="15" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>
+            <circle cx="32" cy="32" r="19" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M32 13L47 47H39.6L36.4 39.2H27.6L24.4 47H17L32 13ZM34.1 33.2L32 27.6L29.9 33.2H34.1Z" fill="url(#navBrandGrad)"/>
+            <circle cx="32" cy="13" r="2.8" fill="#34D399"/>
+            <defs>
+              <linearGradient id="navBrandGrad" x1="16" y1="13" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#34D399"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ACHAPP</span>
+          <span class="brand-domain">.it</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigazione principale" data-i18n-aria="aria.mainNav">
+        <a href="#apps" class="nav-link" data-i18n="nav.apps">Applicazioni</a>
+        <a href="#developers" class="nav-link" data-i18n="nav.developers">Sviluppatori</a>
+        <a href="#values" class="nav-link" data-i18n="nav.values">Valori</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contatti</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- IT / EN Switcher -->
+        <div class="lang-switch" role="group" aria-label="Selettore lingua" data-i18n-aria="aria.langSelector">
+          <button type="button" class="lang-btn is-active" data-lang-btn="it" aria-pressed="true">IT</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Theme Switcher -->
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambia tema chiaro/scuro" data-i18n-aria="aria.themeToggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Apri menu" data-i18n-aria="aria.openMenu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#apps" class="mobile-nav-link" data-i18n="nav.apps">Applicazioni</a>
+        <a href="#developers" class="mobile-nav-link" data-i18n="nav.developers">Sviluppatori</a>
+        <a href="#values" class="mobile-nav-link" data-i18n="nav.values">Valori</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contatti</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">VETRINA UFFICIALE · GOOGLE PLAY</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            Applicazioni pensate per semplificare la vita reale.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Benvenuto su ACHAPP: il portale che raccoglie le app mobile pubblicate da Giancarlo Achler e, in futuro, dai profili sviluppatore collegati. Strumenti immediati, concreti e progettati nel pieno rispetto della tua privacy.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#apps" class="btn btn-primary">
+              <span data-i18n="hero.ctaPrimary">Esplora il catalogo</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 10h10M11 6l4 4-4 4"/>
+              </svg>
+            </a>
+            <a href="https://play.google.com/store/apps/developer?id=Giancarlo+Achler" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="hero-store-btn">
+              <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#38bdf8" d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.61-1.428V3.242c0-.558.23-.997.61-1.428z"/>
+                <path fill="#34d399" d="M17.304 8.489L5.263 1.563c-.64-.368-1.23-.303-1.653.251L13.793 12l3.511-3.511z"/>
+                <path fill="#fbbf24" d="M20.665 10.423l-3.361-1.934L13.793 12l3.511 3.511 3.361-1.934c.98-.564.98-1.59 0-2.154z"/>
+                <path fill="#f43f5e" d="M3.61 22.186c.423.554 1.013.619 1.653.251l12.041-6.926L13.793 12 3.61 22.186z"/>
+              </svg>
+              <span data-i18n="hero.ctaSecondary">Google Play Store</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats" id="hero-stats">
+            <div class="stat-item">
+              <dt data-i18n="stats.apps">App Pubblicate</dt>
+              <dd id="stat-apps-count">2</dd>
+            </div>
+            <div class="stat-item">
+              <dt data-i18n="stats.accounts">Account Attivi</dt>
+              <dd id="stat-devs-count">1</dd>
+            </div>
+            <div class="stat-item">
+              <dt data-i18n="stats.privacy">Privacy &amp; Consenso</dt>
+              <dd>100%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Hero Visual Stage -->
+        <div class="hero-stage" aria-label="Anteprima applicazioni in evidenza">
+          <div class="radar-backdrop" aria-hidden="true">
+            <span class="radar-ring radar-ring--1"></span>
+            <span class="radar-ring radar-ring--2"></span>
+            <span class="radar-ring radar-ring--3"></span>
+            <span class="radar-sweep"></span>
+          </div>
+          <div class="hero-showcase-cards" id="hero-showcase-cards">
+            <!-- Populated dynamically from published featured apps -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps Showcase Section -->
+    <section class="apps-section" id="apps">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="apps.kicker">CATALOGO UFFICIALE</span>
+            <h2 class="section-title" data-i18n="apps.title">Le nostre applicazioni</h2>
+          </div>
+          <p class="section-desc" data-i18n="apps.subtitle">
+            Scarica gratuitamente le app ufficiali dal Google Play Store o apri la scheda dettagliata per esplorare funzionalità e schermate.
+          </p>
+        </div>
+
+        <!-- Filters & Search Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="filter-groups">
+            <!-- Category Pills -->
+            <div class="filter-pills" id="category-filters" role="group" aria-label="Filtra per categoria" data-i18n-aria="aria.categoryFilter">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Developer Account Pills (auto-shown when multiple developer accounts are active) -->
+            <div class="dev-filter-bar" id="developer-filters" hidden>
+              <span class="dev-filter-label" data-i18n="apps.filterByAccount">Account:</span>
+              <div class="filter-pills" id="developer-filter-pills" role="group" aria-label="Filtra per account"></div>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5"></circle>
+              <path d="M13 13l4 4" stroke-linecap="round"></path>
+            </svg>
+            <input
+              type="search"
+              id="app-search"
+              class="search-input"
+              placeholder="Cerca app o funzionalità..."
+              aria-label="Cerca app o funzionalità"
+              data-i18n-placeholder="apps.searchPlaceholder"
+              data-i18n-aria="apps.searchPlaceholder"
+              autocomplete="off"
+            >
+            <button type="button" class="search-clear" id="search-clear" hidden aria-label="Cancella ricerca" data-i18n-aria="aria.clearSearch">&times;</button>
+          </div>
+        </div>
+
+        <!-- Active Apps Grid -->
+        <div class="apps-grid" id="apps-grid">
+          <!-- Noscript Static Fallback for SEO & No-JS users -->
+          <noscript>
+            <article class="noscript-card">
+              <h3>Io Sono Qui (I Am Here)</h3>
+              <p>Salva dove ti trovi in 1 tap e fatti raggiungere subito con Google Maps! Pubblicata da Giancarlo Achler.</p>
+              <a href="https://play.google.com/store/apps/details?id=it.ach.iosonoqui&amp;hl=it">Scarica su Google Play</a>
+            </article>
+            <article class="noscript-card">
+              <h3>Dove Sono i Miei (Where Are My Loved Ones)</h3>
+              <p>Localizza i tuoi familiari sulla mappa in tempo reale per la loro sicurezza. Pubblicata da Giancarlo Achler.</p>
+              <a href="https://play.google.com/store/apps/details?id=it.ach.dovesonoimiei&amp;hl=it">Scarica su Google Play</a>
+            </article>
+          </noscript>
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">🔎</div>
+          <h3 data-i18n="apps.emptyTitle">Nessuna applicazione trovata</h3>
+          <p data-i18n="apps.emptyText">Prova a modificare i termini di ricerca o a reimpostare i filtri selezionati.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn" data-i18n="apps.resetFilters">Mostra tutte le app</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developers / Multi-Account Hub Section -->
+    <section class="developers-section" id="developers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="devs.kicker">PROFILI &amp; STORE UFFICIALI</span>
+            <h2 class="section-title" data-i18n="devs.title">Account Sviluppatori</h2>
+          </div>
+          <p class="section-desc" data-i18n="devs.subtitle">
+            ACHAPP nasce come vetrina unificata multi-account: oggi raccoglie le pubblicazioni ufficiali di Giancarlo Achler su Google Play ed è già strutturata per integrare nuovi profili e store.
+          </p>
+        </div>
+
+        <div class="developers-grid" id="developers-grid">
+          <!-- Populated dynamically from catalog.developers -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="values-section" id="values">
+      <div class="container">
+        <div class="section-header section-header--compact">
+          <div>
+            <span class="section-kicker" data-i18n="values.kicker">IL NOSTRO APPROCCIO</span>
+            <h2 class="section-title" data-i18n="values.title">Perché scegliere le app ACHAPP</h2>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="values.v1Title">Immediatezza in 1 tocco</h3>
+            <p data-i18n="values.v1Text">
+              Interfacce pulite e pronte all'uso fin dal primo avvio, senza registrazioni forzate o menu complessi quando hai bisogno di una risposta rapida.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon value-icon--emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="values.v2Title">Privacy e consenso trasparente</h3>
+            <p data-i18n="values.v2Text">
+              Dalla memorizzazione locale sul dispositivo alla condivisione familiare basata solo su consenso reciproco attivo: i tuoi dati restano sotto il tuo controllo.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon value-icon--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="3"/>
+                <path d="M12 18h.01"/>
+              </svg>
+            </div>
+            <h3 data-i18n="values.v3Title">Ecosistema in evoluzione</h3>
+            <p data-i18n="values.v3Text">
+              Sviluppo indipendente italiano con aggiornamenti continui, compatibilità estesa da Android 7.0+ e nuove pubblicazioni in arrivo nel catalogo ACHAPP.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="58" height="58" rx="15" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>
+                <path d="M32 13L47 47H39.6L36.4 39.2H27.6L24.4 47H17L32 13ZM34.1 33.2L32 27.6L29.9 33.2H34.1Z" fill="#38BDF8"/>
+                <circle cx="32" cy="13" r="2.8" fill="#34D399"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">ACHAPP</span>
+              <span class="brand-domain">.it</span>
+            </span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            Vetrina ufficiale delle applicazioni mobile pubblicate su Google Play e sugli store digitali dagli account della rete ACHAPP.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colNav">Esplora</h4>
+          <ul>
+            <li><a href="#apps" data-i18n="nav.apps">Applicazioni</a></li>
+            <li><a href="#developers" data-i18n="nav.developers">Sviluppatori</a></li>
+            <li><a href="#values" data-i18n="nav.values">Valori</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colLinks">Link Ufficiali</h4>
+          <ul>
+            <li>
+              <a href="https://play.google.com/store/apps/developer?id=Giancarlo+Achler&amp;hl=it" target="_blank" rel="noopener noreferrer" id="footer-store-link">
+                Google Play — Giancarlo Achler
+              </a>
+            </li>
+            <li>
+              <a href="https://sites.google.com/site/achword/privacy" target="_blank" rel="noopener noreferrer" data-i18n="footer.privacy">
+                Informativa sulla Privacy
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.colContact">Supporto &amp; Contatti</h4>
+          <ul>
+            <li>
+              <a href="mailto:giancarloachler7@gmail.com" class="footer-email">
+                giancarloachler7@gmail.com
+              </a>
+            </li>
+            <li class="footer-location" data-i18n="footer.location">Capranica (VT), Italia</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="footer-year">2026</span> <strong>ACHAPP</strong> (achapp.it). <span data-i18n="footer.rights">Tutti i diritti riservati.</span></p>
+        <p class="trademark-note" data-i18n="footer.trademark">
+          Google Play e il logo di Google Play sono marchi registrati di Google LLC.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Detail Modal -->
+  <div class="modal-backdrop" id="app-modal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-app-title">
+      <div class="modal-topbar">
+        <span class="modal-dev-crumb" id="modal-dev-crumb"></span>
+        <div class="modal-topbar-actions">
+          <button type="button" class="btn-ghost-sm" id="modal-share-btn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 12a4 4 0 0 0 5.66 0l2.12-2.12a4 4 0 0 0-5.66-5.66L9 5.34"/>
+              <path d="M12 8a4 4 0 0 0-5.66 0L4.22 10.12a4 4 0 0 0 5.66 5.66L11 14.66"/>
+            </svg>
+            <span data-i18n="modal.copyLink">Copia link</span>
+          </button>
+          <button type="button" class="icon-btn modal-close-btn" id="modal-close-btn" aria-label="Chiudi scheda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically when an app is selected -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galleria screenshot">
+    <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Chiudi immagine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <button type="button" class="icon-btn lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Screenshot precedente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="icon-btn lightbox-nav lightbox-next" id="lightbox-next" aria-label="Screenshot successivo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Data & Application Logic -->
+  <script src="./data/catalog.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
