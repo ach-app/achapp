@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertitore Timestamp Firebase</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1a73e8;
+      font-size: 1.4rem;
+    }
+    p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.4;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      font-family: monospace;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #1557b0;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+      border-radius: 4px;
+      display: none;
+    }
+    .result-box.error {
+      background-color: #fce8e6;
+      border-left-color: #d93025;
+      color: #d93025;
+    }
+    .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #555;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #111;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Convertitore Timestamp Firebase</h2>
+  <p>Inserisci il valore numerico di <code>lastSeenTimestamp</code> (in millisecondi o secondi) oppure incolla l'oggetto JSON di Firestore.</p>
+  
+  <textarea id="timestampInput" rows="3" placeholder="Es: 1733297640000 oppure {&quot;seconds&quot;: 1733297640, &quot;nanoseconds&quot;: 0}"></textarea>
+  
+  <button onclick="convertiTimestamp()">Converti in Data e Ora</button>
+
+  <div id="resultBox" class="result-box">
+    <span class="label">Data e Ora Locale (Italia):</span>
+    <div id="localTime" class="value"></div>
+    <br>
+    <span class="label">Tempo trascorso (Relativo):</span>
+    <div id="relativeTime" class="value" style="font-size: 1rem;"></div>
+  </div>
+</div>
+
+<script>
+  function convertiTimestamp() {
+    const input = document.getElementById('timestampInput').value.trim();
+    const resultBox = document.getElementById('resultBox');
+    const localTimeEl = document.getElementById('localTime');
+    const relativeTimeEl = document.getElementById('relativeTime');
+
+    resultBox.classList.remove('error');
+    resultBox.style.display = 'block';
+
+    if (!input) {
+      mostraErrore("Inserisci un valore prima di convertire.");
+      return;
+    }
+
+    let ms = null;
+
+    // 1. Controlla se è un numero puro (secondi o millisecondi)
+    if (/^\d+$/.test(input)) {
+      const num = Number(input);
+      // Se ha 10 cifre o meno, sono quasi certamente secondi (es. Unix timestamp standard)
+      // Se ha 13 cifre, sono millisecondi (standard Firebase Realtime DB)
+      ms = num < 100000000000 ? num * 1000 : num;
+    } 
+    // 2. Controlla se è un oggetto JSON di Firestore (es. { "seconds": 123456, "nanoseconds": 0 })
+    else {
+      try {
+        // Permette anche chiavi senza virgolette come {seconds: 12345}
+        const normalizedJson = input.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?:/g, '"$2": ');
+        const obj = JSON.parse(normalizedJson);
+        
+        const seconds = obj.seconds ?? obj._seconds;
+        const nanoseconds = obj.nanoseconds ?? obj._nanoseconds ?? 0;
+
+        if (typeof seconds === 'number') {
+          ms = (seconds * 1000) + Math.floor(nanoseconds / 1000000);
+        }
+      } catch (e) {
+        // Ignora errore di parsing e passa al controllo finale
+      }
+    }
+
+    if (ms === null || isNaN(ms)) {
+      mostraErrore("Formato non riconosciuto. Inserisci un numero valido o un oggetto Firestore.");
+      return;
+    }
+
+    const date = new Date(ms);
+
+    if (isNaN(date.getTime())) {
+      mostraErrore("Data non valida.");
+      return;
+    }
+
+    // Formattazione in italiano
+    const opzioni = {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    };
+
+    const dataFormattata = date.toLocaleDateString('it-IT', opzioni);
+    // Rende maiuscola la prima lettera del giorno
+    localTimeEl.textContent = dataFormattata.charAt(0).toUpperCase() + dataFormattata.slice(1);
+    
+    // Calcolo tempo relativo (es. "2 ore fa")
+    relativeTimeEl.textContent = calcolaTempoRelativo(date);
+  }
+
+  function mostraErrore(messaggio) {
+    const resultBox = document.getElementById('resultBox');
+    resultBox.classList.add('error');
+    resultBox.innerHTML = `<strong>Errore:</strong> ${messaggio}`;
+  }
+
+  function calcolaTempoRelativo(date) {
+    const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+    
+    if (diffSec < 0) return "Nel futuro";
+    if (diffSec < 60) return `${diffSec} secondi fa`;
+    
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin} minut${diffMin === 1 ? 'o' : 'i'} fa`;
+    
+    const diffOre = Math.floor(diffMin / 60);
+    if (diffOre < 24) return `${diffOre} or${diffOre === 1 ? 'a' : 'e'} fa`;
+    
+    const diffGiorni = Math.floor(diffOre / 24);
+    return `${diffGiorni} giorn${diffGiorni === 1 ? 'o' : 'i'} fa`;
+  }
+</script>
+
+</body>
+</html>
