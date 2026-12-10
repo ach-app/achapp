@@ -437,119 +437,58 @@ window.ACHAPP_CATALOG = {
     },
 
     // ========================================================================
-    // 4. EASYREAD IT-ING — PRECONFIGURATA (attualmente nascosta: published: false)
-    //    Imposta `published: true` non appena la scheda Google Play è pubblica!
+    // 4. GIOCHI VINTAGE — NUOVA APP (ID Play Store: it.ach.giochivintage)
+    //    COMPLETARE: nome, descrizione, icona, screenshot e testi IT/EN.
+    //    Link Play Store già configurati con id=it.ach.giochivintage.
     // ========================================================================
     {
-      id: "it.ach.easyread",
-      slug: "easyread-it-ing",
+      id: "it.ach.giochivintage",
+      slug: "giochi-vintage",
       published: false,
       featured: false,
       developerId: "giancarlo-achler",
       accent: "#fbbf24",
-      version: "3.6",
-      releasedAt: "2026-11-17",
-      updatedAt: "2026-11-17",
+      version: "1.0",
+      releasedAt: "",
+      updatedAt: "",
       androidMin: "7.0+",
       ageRating: "PEGI 3",
-      icon: "https://play-lh.googleusercontent.com/rac2nsJoLnHs1zKny5aJ06ZpOxE9cn5n0xj2ExXSOBK_aSZMTiTOQ_2pzsBmmyBsKyPKeR4rZiwEI0YJ5-d0Rw=s512-rw",
-      featureGraphic: "https://play-lh.googleusercontent.com/pnaQPWmqbASFrmOdYtDQgoPbf5f8MNYL0HU1_-gUgmAjRyEn2ULrnqB7V3hixnBAwzbryaDdu4qiogXVEXoJ0Q=w832-h470-rw",
-      screenshots: [
-        "https://play-lh.googleusercontent.com/2mYlypu2LKZZfDu-gIjpqBZCrgBnbaOKmEiUka1kmpHVe0zfyqZSlqpNp5Vi-AMYpF-YWO_EkBdv9dInNGQD3Q=w1052-h592-rw",
-        "https://play-lh.googleusercontent.com/HIUrC-foixVJkH0ljfZ_cuS2tMZZvi2sJ7OhC67S1xgvmQhySmM34irFmtuaIjargh3rrxvnKHuK0ecAK7dlsw=w1052-h592-rw",
-        "https://play-lh.googleusercontent.com/znRMYobGKDAZiWhLruEpzUBTiShCM7RNsE4p1O8_ImfiFXW0QpANELpNB5woVq9sSFksjZ39b8z3iOTbMR_SpOI=w1052-h592-rw"
-      ],
+      icon: "", // TODO: inserire URL icona 512px di it.ach.giochivintage
+      featureGraphic: "", // TODO: inserire URL feature graphic
+      screenshots: [], // TODO: inserire URL screenshot
       stores: {
         googlePlay: {
-          it: "https://play.google.com/store/apps/details?id=it.ach.easyread&hl=it",
-          en: "https://play.google.com/store/apps/details?id=it.ach.easyread&hl=en"
+          it: "https://play.google.com/store/apps/details?id=it.ach.giochivintage&hl=it",
+          en: "https://play.google.com/store/apps/details?id=it.ach.giochivintage&hl=en"
         }
       },
       privacyPolicyUrl: "https://achapp.it/privacy.html",
       i18n: {
         it: {
-          name: "EasyRead it-ing",
-          tagline: "Impara a leggere giocando in Italiano e Inglese con riconoscimento vocale!",
-          category: "Educazione & Bambini",
-          storeCategory: "Intrattenimento",
-          categoryKey: "education",
-          price: "Gratis",
-          monetization: "Contiene annunci",
-          tags: ["4–8 Anni", "Riconoscimento Vocale", "Italiano & Inglese", "Gufo Gigi"],
-          highlights: [
-            {
-              icon: "mic",
-              title: "Riconoscimento vocale interattivo",
-              text: "Ascolta il bambino leggere ad alta voce parola per parola, offrendo 3 tentativi guidati e la pronuncia corretta."
-            },
-            {
-              icon: "globe",
-              title: "Bilinguismo naturale IT / EN",
-              text: "Passa dall'Italiano all'Inglese con un tocco sulla bandierina per sviluppare pronuncia e vocabolario fin da piccoli."
-            },
-            {
-              icon: "sparkles",
-              title: "Sottolineatura magica & Gufo Gigi",
-              text: "Ogni parola si illumina per guidare la concentrazione visiva, accompagnata dai premi e dai trofei di Gufo Gigi."
-            },
-            {
-              icon: "book",
-              title: "Storie progressive per 4–8 anni",
-              text: "Catalogo di racconti illustrati a difficoltà crescente con font ad alta leggibilità e colori pastello."
-            }
-          ],
-          description: [
-            "«EasyRead» accompagna i bambini dai 4 agli 8 anni nei primi passi della lettura e nella scoperta precoce dell'Inglese combinando gioco, ascolto e riconoscimento vocale.",
-            "Mentre il bambino legge ad alta voce, l'app illumina le parole una alla volta e lo incoraggia senza ansia né giudizi: in caso di difficoltà, concede 3 tentativi prima di suggerire con dolcezza la pronuncia esatta insieme alla mascotte Gufo Gigi.",
-            "Include storie ricche e coinvolgenti divise per livello, schermo sempre attivo durante la lettura e pausa automatica intelligente."
-          ],
-          useCases: [
-            "🦉 Primi passi nella lettura ad alta voce (4–8 anni)",
-            "🇬🇧🇮🇹 Avvicinamento naturale alla pronuncia inglese",
-            "🏆 Apprendimento gamificato senza stress con stelle e trofei"
-          ]
+          name: "Giochi Vintage", // TODO: inserire nome reale IT
+          tagline: "", // TODO: inserire tagline IT
+          category: "", // TODO: inserire categoria IT
+          storeCategory: "",
+          categoryKey: "games",
+          price: "", // TODO: inserire prezzo IT
+          monetization: "", // TODO: inserire monetizzazione IT
+          tags: [],
+          highlights: [],
+          description: [], // TODO: inserire descrizione IT
+          useCases: []
         },
         en: {
-          name: "EasyRead it-ing",
-          tagline: "Learn to read through play in Italian & English with interactive voice recognition!",
-          category: "Education & Kids",
-          storeCategory: "Entertainment",
-          categoryKey: "education",
-          price: "Free",
-          monetization: "Contains ads",
-          tags: ["Ages 4–8", "Voice Recognition", "Italian & English", "Gigi the Owl"],
-          highlights: [
-            {
-              icon: "mic",
-              title: "Interactive voice recognition",
-              text: "Listens as your child reads aloud in real time, offering 3 gentle attempts before modeling the pronunciation."
-            },
-            {
-              icon: "globe",
-              title: "Natural IT / EN bilingual switch",
-              text: "Tap the flag to switch between Italian and English stories and build native pronunciation early."
-            },
-            {
-              icon: "sparkles",
-              title: "Word-by-word magic highlighting",
-              text: "Words light up as the microphone listens, keeping visual focus effortless alongside Gigi the Owl's trophies."
-            },
-            {
-              icon: "book",
-              title: "Progressive stories for ages 4–8",
-              text: "High-legibility fonts, pastel colors, and leveled stories from first syllables to full adventures."
-            }
-          ],
-          description: [
-            "\"EasyRead\" guides children aged 4 to 8 through their first steps in reading and early English learning by combining play, listening, and smart voice recognition.",
-            "As children read aloud, each word lights up in sequence with stress-free encouragement from Gigi the Owl—giving three guided tries on tricky words before speaking the exact pronunciation.",
-            "Designed with child-friendly pastel visuals, high-readability typography, keep-screen-awake mode, and smart inactivity pause."
-          ],
-          useCases: [
-            "🦉 Building reading confidence aloud (ages 4–8)",
-            "🇬🇧🇮🇹 Bilingual Italian & English vocabulary practice",
-            "🏆 Stress-free gamified learning with stars and trophies"
-          ]
+          name: "Vintage Games", // TODO: inserire nome reale EN
+          tagline: "", // TODO: inserire tagline EN
+          category: "", // TODO: inserire categoria EN
+          storeCategory: "",
+          categoryKey: "games",
+          price: "", // TODO: inserire prezzo EN
+          monetization: "", // TODO: inserire monetizzazione EN
+          tags: [],
+          highlights: [],
+          description: [], // TODO: inserire descrizione EN
+          useCases: []
         }
       }
     }

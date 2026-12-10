@@ -35,7 +35,7 @@ Nel file `data/catalog.js` sono già presenti tutte e 4 le app dell'account **Gi
 - `Io Sono Qui` (`it.ach.iosonoqui`) → `published: true` (visibile)
 - `Dove Sono i Miei` (`it.ach.dovesonoimiei`) → `published: true` (visibile)
 - `Dove Sono i Miei plus` (`it.ach.dovesonoimieiplus`) → `published: false` (nascosta)
-- `EasyRead it-ing` (`it.ach.easyread`) → `published: false` (nascosta)
+- `Giochi Vintage` (`it.ach.giochivintage`) → `published: false` (nascosta)
 
 Non appena una delle app in test diventa pubblica sul Google Play Store, apri `data/catalog.js` e cambia:
 ```js
