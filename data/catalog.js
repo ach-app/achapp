@@ -20,7 +20,7 @@ window.ACHAPP_CATALOG = {
     name: "ACHAPP",
     domain: "achapp.it",
     url: "https://achapp.it",
-    contactEmail: "giancarloachler7@gmail.com",
+    contactEmail: "achapp.contact@gmail.com",
     defaultPrivacyPolicyUrl: "https://achapp.it/privacy.html"
   },
 
@@ -48,7 +48,7 @@ window.ACHAPP_CATALOG = {
         googlePlay: "https://play.google.com/store/apps/developer?id=Giancarlo+Achler"
         // appStore: "https://apps.apple.com/developer/..." // opzionale in futuro
       },
-      supportEmail: "giancarloachler7@gmail.com",
+      supportEmail: "achapp.contact@gmail.com",
       privacyPolicyUrl: "https://achapp.it/privacy.html"
     }
 
