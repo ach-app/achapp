@@ -202,7 +202,9 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     playPrism:
-      '<svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.61-1.428V3.242c0-.558.23-.997.61-1.428z"/><path fill="#34d399" d="M17.304 8.489L5.263 1.563c-.64-.368-1.23-.303-1.653.251L13.793 12l3.511-3.511z"/><path fill="#fbbf24" d="M20.665 10.423l-3.361-1.934L13.793 12l3.511 3.511 3.361-1.934c.98-.564.98-1.59 0-2.154z"/><path fill="#f43f5e" d="M3.61 22.186c.423.554 1.013.619 1.653.251l12.041-6.926L13.793 12 3.61 22.186z"/></svg>'
+      '<svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M3.61 1.814L13.793 12 3.61 22.186a1.96 1.96 0 0 1-.61-1.428V3.242c0-.558.23-.997.61-1.428z"/><path fill="#34d399" d="M17.304 8.489L5.263 1.563c-.64-.368-1.23-.303-1.653.251L13.793 12l3.511-3.511z"/><path fill="#fbbf24" d="M20.665 10.423l-3.361-1.934L13.793 12l3.511 3.511 3.361-1.934c.98-.564.98-1.59 0-2.154z"/><path fill="#f43f5e" d="M3.61 22.186c.423.554 1.013.619 1.653.251l12.041-6.926L13.793 12 3.61 22.186z"/></svg>',
+    trash:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
   };
 
   // State

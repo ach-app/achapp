@@ -252,6 +252,11 @@ window.ACHAPP_CATALOG = {
               text: "La condivisione funziona esclusivamente con l'autorizzazione attiva e trasparente di ciascun familiare."
             },
             {
+              icon: "trash",
+              title: "Cancella i dati del contatto",
+              text: "Puoi eliminare in qualsiasi momento i dati di un contatto direttamente dall'app, senza dover contattare l'assistenza."
+            },
+            {
               icon: "battery",
               title: "Livello batteria e ultima posizione",
               text: "Controlla la carica residua dei dispositivi collegati e consulta l'ultima posizione nota anche quando sono offline."
@@ -293,6 +298,11 @@ window.ACHAPP_CATALOG = {
               icon: "shield",
               title: "Explicit mutual consent",
               text: "Location sharing works strictly with active, transparent authorization from each connected family member."
+            },
+            {
+              icon: "trash",
+              title: "Delete contact data",
+              text: "You can delete a contact's data at any time directly from the app, without contacting support."
             },
             {
               icon: "battery",
